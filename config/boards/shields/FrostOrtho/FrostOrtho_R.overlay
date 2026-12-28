@@ -5,8 +5,6 @@
 #include <input/processors/runtime-input-processor.dtsi>
 #include <dt-bindings/zmk/runtime_input_processor.h>
 #include <zephyr/dt-bindings/dt-util.h>
-#include <behaviors/battery_history_request.dtsi>
-#include <mouse-gesture.dtsi>
 
 &default_transform {
     col-offset = <6>;
@@ -37,48 +35,23 @@
     // AML（自動マウスレイヤー）
     // MOUSEレイヤーで &trans 以外が割り当てられたキーと修飾キーでは AML から離脱しない
     temp-layer-enabled;
-    temp-layer = <6>;
+    temp-layer = <1>; // 俺風: Mouse = レイヤー1
     temp-layer-activation-delay-ms = <400>; // キー入力後400ms以内はAMLに切り替わらない
     temp-layer-deactivation-delay-ms = <65535>; // タイムアウト時間（最大65535ms）
 };
 
-// 縦スクロール（レイヤー5）
+// 縦スクロール（レイヤー2）
 &scroll_runtime_input_processor {
     x-codes = <INPUT_REL_X>; // トラックボールのXYを受けてスクロールに変換する
     y-codes = <INPUT_REL_Y>;
     xy-to-scroll-enabled;
-    active-layers = <BIT(5)>;
+    active-layers = <BIT(2)>; // 俺風: Scroll = レイヤー2（R+Tコンボ）
     scale-multiplier = <2>; // スクロール量2/3倍
     scale-divisor = <3>;
     x-invert; // スクロール方向調整
     y-invert;
     axis-snap-mode = <AXIS_SNAP_MODE_Y>; // 縦方向のみ
     axis-snap-threshold = <65535>; // 横方向へのロック解除をしない
-};
-
-/ {
-    // 横スクロール（レイヤー7）
-    hscroll_runtime_input_processor: hscroll_runtime_input_processor {
-        compatible = "zmk,input-processor-runtime";
-        processor-label = "hscroll";
-        type = <INPUT_EV_REL>;
-        x-codes = <INPUT_REL_X>;
-        y-codes = <INPUT_REL_Y>;
-        xy-to-scroll-enabled;
-        active-layers = <BIT(7)>;
-        scale-multiplier = <2>; // スクロール量2/3倍
-        scale-divisor = <3>;
-        rotation-degrees = <0>;
-        track-remainders;
-        axis-snap-mode = <AXIS_SNAP_MODE_X>; // 横方向のみ
-        axis-snap-threshold = <65535>; // 縦方向へのロック解除をしない
-
-        temp-layer-transparent-behavior = <&trans>;
-        temp-layer-kp-behavior = <&kp>;
-        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
-
-        #input-processor-cells = <0>;
-    };
 };
 
 / {
@@ -89,9 +62,7 @@
 
         input-processors = <
             &mouse_runtime_input_processor
-            &zip_mouse_gesture // マウスジェスチャー（方向調整後に置くこと）
             &scroll_runtime_input_processor
-            &hscroll_runtime_input_processor
         >;
     };
 };
