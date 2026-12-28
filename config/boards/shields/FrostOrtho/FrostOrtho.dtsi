@@ -1,6 +1,11 @@
 #include <dt-bindings/zmk/matrix_transform.h>
 #include <physical_layouts.dtsi>
 
+/* Zephyr 4.1: NFCピンをGPIOとして使う */
+&uicr {
+    nfct-pins-as-gpios;
+};
+
 / {
     chosen {
         zmk,physical-layout = &physical_layout0;
@@ -72,7 +77,6 @@
     
     kscan0: kscan {
         compatible = "zmk,kscan-gpio-matrix";
-        label = "KSCAN";
         diode-direction = "col2row";
             row-gpios
                 = <&xiao_d 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> 
