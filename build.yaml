@@ -1,29 +1,13 @@
-# This file generates the GitHub Actions matrix.
-# For simple board + shield combinations, add them to the top level board and
-# shield arrays, for more control, add individual board + shield combinations
-# to the `include` property. You can also use the `cmake-args` property to
-# pass flags to the build command and `artifact-name` to assign a name to
-# distinguish build outputs from each other:
-#
-# board: [ "nice_nano_v2" ]
-# shield: [ "corne_left", "corne_right" ]
-# include:
-#   - board: bdn9_rev2
-#   - board: nice_nano_v2
-#     shield: reviung41
-#   - board: nice_nano_v2
-#     shield: corne_left
-#     cmake-args: -DCONFIG_ZMK_USB_LOGGING=y
-#     artifact-name: corne_left_with_logging
-#
-
+# DYA Studio フル対応 FrostOrtho ファームウェア（cormoran/zmk main+dya, Zephyr 4.1）
+---
 include:
-  - board: seeeduino_xiao_ble
-    # shield: FrostOrtho_R rgbled_adapter # zmk-rgbled-widgetを使用する場合はこっちを使う
+  - board: xiao_ble//zmk
     shield: FrostOrtho_R
     snippet: studio-rpc-usb-uart
-  - board: seeeduino_xiao_ble
-    # shield: FrostOrtho_L rgbled_adapter # zmk-rgbled-widgetを使用する場合はこっちを使う
+    artifact-name: FrostOrtho_R
+  - board: xiao_ble//zmk
     shield: FrostOrtho_L
-  - board: seeeduino_xiao_ble
+    artifact-name: FrostOrtho_L
+  - board: xiao_ble//zmk
     shield: settings_reset
+    artifact-name: settings_reset
